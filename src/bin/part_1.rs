@@ -29,12 +29,20 @@ fn main() {
         match rotation {
             Rotation::LEFT(x) => {
                 current_position = (current_position - (x as isize)) % 100;
+                if current_position < 0 {
+                    current_position = 100 + current_position;
+                }
+
                 if current_position == 0 {
                     zeros_sum = zeros_sum + 1;
                 }
             }
             Rotation::RIGHT(y) => {
                 current_position = (current_position + (y as isize)) % 100;
+                if current_position < 0 {
+                    current_position = 100 + current_position;
+                }
+
                 if current_position == 0 {
                     zeros_sum = zeros_sum + 1;
                 }
